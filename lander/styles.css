@@ -204,7 +204,7 @@ nav.top {
 .hero-inner {
     position: relative;
     padding-top: 56px;
-    padding-bottom: 64px;
+    padding-bottom: 56px;
     text-align: center;
     display: flex;
     flex-direction: column;
@@ -318,42 +318,100 @@ ul.stats li {
     color: hsl(var(--muted));
 }
 
-figure.shot {
+/* game marquee */
+.marquee {
     position: relative;
-    margin: 56px auto 0;
-    border: 1px solid hsl(var(--border));
-    border-radius: 24px;
-    overflow: hidden;
-    background: hsl(var(--card) / 0.4);
-    box-shadow: 0 50px 140px -70px hsl(158 40% 16% / 0.9);
+    display: grid;
+    gap: 14px;
+    padding: 48px 0 64px;
 }
 
-figure.shot img {
+.marquee::before,
+.marquee::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: clamp(40px, 10vw, 160px);
+    z-index: 2;
+    pointer-events: none;
+}
+
+.marquee::before {
+    left: 0;
+    background: linear-gradient(to right, hsl(var(--bg)) 20%, transparent);
+}
+
+.marquee::after {
+    right: 0;
+    background: linear-gradient(to left, hsl(var(--bg)) 20%, transparent);
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 55s linear infinite;
+}
+
+.marquee-track-reverse {
+    animation-direction: reverse;
+    animation-duration: 62s;
+}
+
+.marquee:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+@keyframes marquee {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.marquee-row {
+    display: flex;
+    gap: 14px;
+    margin: 0;
+    padding: 0 0 0 14px;
+    list-style: none;
+}
+
+.marquee-row a {
+    position: relative;
+    display: block;
+    width: clamp(140px, 18vw, 200px);
+    border: 1px solid hsl(var(--border));
+    border-radius: 14px;
+    overflow: hidden;
+    background: hsl(var(--card) / 0.5);
+    transition: border-color .25s ease, transform .25s ease;
+}
+
+.marquee-row a:hover {
+    border-color: hsl(158 30% 30%);
+    transform: translateY(-3px);
+}
+
+.marquee-row img {
     display: block;
     width: 100%;
-    height: clamp(220px, 34vw, 420px);
+    aspect-ratio: 4 / 3;
     object-fit: cover;
 }
 
-figure.shot .overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, hsl(var(--bg)) 0%, hsl(var(--bg) / 0.25) 45%, transparent 100%);
-}
-
-figure.shot figcaption {
+.marquee-row span {
     position: absolute;
     inset: auto 0 0;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 20px;
-    font-family: ui-monospace, monospace;
-    font-size: 11px;
-    letter-spacing: .22em;
-    text-transform: uppercase;
-    color: hsl(var(--muted));
+    padding: 20px 10px 8px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: hsl(var(--fg));
+    background: linear-gradient(to top, hsl(var(--bg) / 0.9), transparent);
 }
 
 /* sections */
@@ -402,7 +460,62 @@ h2 {
     }
 }
 
-.grid4 {
+/* categories */
+.cat-grid {
+    margin-top: 48px;
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(2, 1fr);
+}
+
+@media (min-width: 640px) {
+    .cat-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .cat-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.cat {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 22px 20px;
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius);
+    background: hsl(var(--card) / 0.4);
+    transition: border-color .25s ease, background .25s ease;
+}
+
+.cat:hover {
+    border-color: hsl(158 26% 26%);
+    background: hsl(var(--accent) / 0.7);
+}
+
+.cat-name {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.cat-count {
+    font-family: ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: hsl(var(--muted));
+}
+
+.cat-more .cat-name {
+    color: hsl(var(--mint-soft));
+}
+
+/* benefits */
+.grid3 {
     margin-top: 48px;
     display: grid;
     gap: 1px;
@@ -413,14 +526,8 @@ h2 {
 }
 
 @media (min-width: 640px) {
-    .grid4 {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (min-width: 1024px) {
-    .grid4 {
-        grid-template-columns: repeat(4, 1fr);
+    .grid3 {
+        grid-template-columns: repeat(3, 1fr);
     }
 }
 
@@ -477,73 +584,7 @@ h2 {
     color: hsl(var(--muted));
 }
 
-ol.steps {
-    list-style: none;
-    margin: 48px 0 0;
-    padding: 0;
-    display: grid;
-    gap: 24px;
-}
-
-@media (min-width: 640px) {
-    ol.steps {
-        grid-template-columns: repeat(3, 1fr);
-    }
-}
-
-ol.steps li {
-    position: relative;
-    padding: 28px;
-    border: 1px solid hsl(var(--border));
-    border-radius: var(--radius);
-    background: hsl(var(--card) / 0.4);
-    transition: border-color .3s ease, background .3s ease;
-}
-
-ol.steps li:hover {
-    border-color: hsl(158 22% 20%);
-    background: hsl(var(--card) / 0.7);
-}
-
-ol.steps .top {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-ol.steps .icon-badge {
-    width: 36px;
-    height: 36px;
-    border-radius: 999px;
-    background: hsl(var(--bg));
-}
-
-ol.steps li:hover .icon-badge {
-    border-color: hsl(158 26% 24%);
-    color: hsl(158 55% 72%);
-}
-
-ol.steps .label {
-    font-family: ui-monospace, monospace;
-    font-size: 10px;
-    letter-spacing: .24em;
-    text-transform: uppercase;
-    color: hsl(var(--muted));
-}
-
-ol.steps h3 {
-    margin: 22px 0 0;
-    font-size: 20px;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-}
-
-ol.steps p {
-    margin: 12px 0 0;
-    font-size: 14px;
-    color: hsl(var(--muted));
-}
-
+/* privacy panel */
 .panel {
     position: relative;
     overflow: hidden;
@@ -742,4 +783,39 @@ footer .legal a {
     * {
         transition: none !important;
     }
+
+    .marquee-track {
+        animation: none;
+    }
+
+    .marquee-track-reverse {
+        animation: none;
+    }
+}
+
+/* icons */
+.ico {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex: none;
+}
+
+.ico-sm {
+    width: 14px;
+    height: 14px;
+}
+
+.ico-lg {
+    width: 20px;
+    height: 20px;
+}
+
+ul.stats .ico,
+ul.chips .ico {
+    color: hsl(var(--mint-soft));
 }
