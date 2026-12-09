@@ -350,12 +350,21 @@ ul.stats li {
 .marquee-track {
     display: flex;
     width: max-content;
-    animation: marquee 55s linear infinite;
+    animation: marquee 42s linear infinite;
+    will-change: transform;
 }
 
 .marquee-track-reverse {
     animation-direction: reverse;
-    animation-duration: 62s;
+    animation-duration: 50s;
+}
+
+.marquee-track:not(.marquee-track-reverse) .marquee-row {
+    transform: rotate(-1.5deg);
+}
+
+.marquee-track-reverse .marquee-row {
+    transform: rotate(1.5deg);
 }
 
 .marquee:hover .marquee-track {
@@ -393,7 +402,8 @@ ul.stats li {
 
 .marquee-row a:hover {
     border-color: hsl(158 30% 30%);
-    transform: translateY(-3px);
+    transform: translateY(-5px);
+    box-shadow: 0 14px 30px -14px hsl(158 40% 18% / 0.9);
 }
 
 .marquee-row img {
