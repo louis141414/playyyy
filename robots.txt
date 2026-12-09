@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://louis141414.github.io/playyyy/sitemap.xml

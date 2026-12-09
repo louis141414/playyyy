@@ -397,7 +397,7 @@ async function renderHome() {
   const recentGames = getRecentlyPlayed()
     .map(name => allGames.find(game => game && game.name === name))
     .filter(Boolean);
-  if (recentSection) recentSection.hidden = false;
+  if (recentSection) recentSection.hidden = recentGames.length === 0;
   renderGameGrid(recentGrid, recentGames, 'No games played yet.', 'Start any game and it will appear here.');
 }
 

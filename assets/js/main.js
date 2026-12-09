@@ -23,6 +23,11 @@ function getStatcounterTags() {
     tags.gameId = getStatcounterTagValue(gameId);
   }
 
+  const utmSource = new URLSearchParams(window.location.search).get('utm_source');
+  if (utmSource) {
+    tags.source = getStatcounterTagValue(utmSource);
+  }
+
   return tags;
 }
 
@@ -182,7 +187,7 @@ function initLegalNotice() {
   message.textContent = 'Using Playyyy means accepting cookies and browser storage. We track visits with StatCounter. You’re on your own if you play where it’s banned.';
 
   const termsLink = document.createElement('a');
-  termsLink.href = `${getAppBasePath()}verify/Terms.pdf`;
+  termsLink.href = `${getAppBasePath()}assets/Terms.pdf`;
   termsLink.textContent = 'Read the terms';
 
   const dismissButton = document.createElement('button');
@@ -199,6 +204,43 @@ function initLegalNotice() {
 
   notice.append(message, termsLink, dismissButton);
   document.body.prepend(notice);
+}
+
+function showUpdateToast() {
+  if (document.querySelector('.update-toast')) return;
+
+  const toast = document.createElement('aside');
+  toast.className = 'legal-notice update-toast';
+  toast.setAttribute('role', 'status');
+  toast.setAttribute('aria-label', 'Update available');
+
+  const message = document.createElement('p');
+  message.textContent = 'A new version of Playyyy is ready.';
+
+  const refreshButton = document.createElement('button');
+  refreshButton.type = 'button';
+  refreshButton.textContent = 'Refresh';
+  refreshButton.addEventListener('click', () => window.location.reload());
+
+  const dismissButton = document.createElement('button');
+  dismissButton.type = 'button';
+  dismissButton.textContent = 'Later';
+  dismissButton.addEventListener('click', () => toast.remove());
+
+  toast.append(message, refreshButton, dismissButton);
+  document.body.prepend(toast);
+}
+
+function watchForServiceWorkerUpdates(registration) {
+  registration.addEventListener('updatefound', () => {
+    const installingWorker = registration.installing;
+    if (!installingWorker) return;
+    installingWorker.addEventListener('statechange', () => {
+      if (installingWorker.state === 'installed' && navigator.serviceWorker.controller) {
+        showUpdateToast();
+      }
+    });
+  });
 }
 
 function initStoragePersistencePrompt() {
@@ -318,6 +360,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./service-worker.js')
+      .then(watchForServiceWorkerUpdates)
       .catch(error => console.error('Could not register the offline app shell:', error));
   }
 
@@ -435,6 +478,19 @@ document.addEventListener('DOMContentLoaded', () => {
         setMenuOpen(false);
         menuToggle.focus();
       }
+    });
+  }
+
+  const searchInput = document.getElementById('search-input');
+  if (searchInput) {
+    document.addEventListener('keydown', event => {
+      if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey) return;
+      const target = event.target;
+      const isTyping = target instanceof HTMLElement
+        && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable);
+      if (isTyping) return;
+      event.preventDefault();
+      searchInput.focus();
     });
   }
 

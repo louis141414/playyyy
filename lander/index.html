@@ -25,6 +25,9 @@
 </head>
 
 <body>
+    <noscript>
+        <p class="noscript-warning">Enable JavaScript for the animated game showcase and full experience.</p>
+    </noscript>
     <header class="site-header">
         <div class="shell">
             <a class="brand" href="#top" aria-label="Playyyy home">
@@ -32,6 +35,12 @@
                 <span class="brand-word">Playyyy</span>
             </a>
             <nav class="top" aria-label="Main">
+                <a class="ghost-link" href="https://github.com/louis141414/playyyy/issues/new?template=game_request.yml" target="_blank" rel="noopener noreferrer">
+                    Request a game
+                </a>
+                <a class="ghost-link" href="https://ko-fi.com/nietnormalemeneer" target="_blank" rel="noopener noreferrer">
+                    Donate
+                </a>
                 <a class="ghost-link" href="https://github.com/louis141414/playyyy" target="_blank" rel="noopener noreferrer">
                     <svg class="ico ico-sm" aria-hidden="true"><use href="images/icons.svg#github"></use></svg>
                     GitHub
@@ -61,7 +70,7 @@
                         <svg class="ico" aria-hidden="true"><use href="images/icons.svg#play"></use></svg>
                         Play Now
                     </a>
-                    <a class="btn btn-ghost btn-md" href="https://louis141414.github.io/Fraglink/i/#peKM7rzdkM695JKgD5mGdIeNPj2NzoZyoA1Is9EUZZsmEXJDZU4tiL" target="_blank" rel="noopener noreferrer">
+                    <a class="btn btn-ghost btn-md" href="https://github.com/louis141414/playyyy/releases/latest" target="_blank" rel="noopener noreferrer">
                         <svg class="ico" aria-hidden="true"><use href="images/icons.svg#download"></use></svg>
                         Download App
                     </a>
@@ -121,7 +130,7 @@
                         <li><a href="../game/?id=Helix+Jump" tabindex="-1"><img src="../assets/images/thumbnails/helixjump.jpg" alt="" width="160" height="120" loading="lazy" /><span>Helix Jump</span></a></li>
                     </ul>
                 </div>
-                <div class="marquee-track marquee-track-reverse">
+                <div class="marquee-track">
                     <ul class="marquee-row">
                         <li><a href="../game/?id=Hill+Climb+Racing"><img src="../assets/images/thumbnails/hillclimbracing.jpg" alt="" width="160" height="120" loading="lazy" /><span>Hill Climb Racing</span></a></li>
                         <li><a href="../game/?id=Madalin+Cars"><img src="../assets/images/thumbnails/madalincars.png" alt="" width="160" height="120" loading="lazy" /><span>Madalin Cars</span></a></li>
@@ -165,36 +174,36 @@
                 </div>
 
                 <div class="cat-grid">
-                    <a class="cat" href="../#all-games">
-                        <span class="cat-name">Platformer</span>
+                    <a class="cat" href="../?category=Platformer#all-games">
+                        <span class="cat-name"><span class="cat-name">Platformer</span></span>
                         <span class="cat-count">28 games</span>
                     </a>
-                    <a class="cat" href="../#all-games">
-                        <span class="cat-name">Adventure</span>
+                    <a class="cat" href="../?category=Adventure#all-games">
+                        <span class="cat-name"><span class="cat-name">Adventure</span></span>
                         <span class="cat-count">20 games</span>
                     </a>
-                    <a class="cat" href="../#all-games">
-                        <span class="cat-name">Puzzle</span>
+                    <a class="cat" href="../?category=Puzzle#all-games">
+                        <span class="cat-name"><span class="cat-name">Puzzle</span></span>
                         <span class="cat-count">18 games</span>
                     </a>
-                    <a class="cat" href="../#all-games">
-                        <span class="cat-name">Action</span>
+                    <a class="cat" href="../?category=Action#all-games">
+                        <span class="cat-name"><span class="cat-name">Action</span></span>
                         <span class="cat-count">18 games</span>
                     </a>
-                    <a class="cat" href="../#all-games">
-                        <span class="cat-name">Racing</span>
+                    <a class="cat" href="../?category=Racing#all-games">
+                        <span class="cat-name"><span class="cat-name">Racing</span></span>
                         <span class="cat-count">17 games</span>
                     </a>
-                    <a class="cat" href="../#all-games">
-                        <span class="cat-name">Arcade</span>
+                    <a class="cat" href="../?category=Arcade#all-games">
+                        <span class="cat-name"><span class="cat-name">Arcade</span></span>
                         <span class="cat-count">14 games</span>
                     </a>
-                    <a class="cat" href="../#all-games">
-                        <span class="cat-name">Strategy</span>
+                    <a class="cat" href="../?category=Strategy#all-games">
+                        <span class="cat-name"><span class="cat-name">Strategy</span></span>
                         <span class="cat-count">8 games</span>
                     </a>
-                    <a class="cat" href="../#all-games">
-                        <span class="cat-name">.io</span>
+                    <a class="cat" href="../?category=.io#all-games">
+                        <span class="cat-name"><span class="cat-name">.io</span></span>
                         <span class="cat-count">4 games</span>
                     </a>
                     <a class="cat cat-more" href="../#all-games">
@@ -275,7 +284,7 @@
                         <svg class="ico" aria-hidden="true"><use href="images/icons.svg#play"></use></svg>
                         Play Now
                     </a>
-                    <a class="btn btn-ghost btn-md" href="https://louis141414.github.io/Fraglink/i/#peKM8K0dkMLvyjV2pVtdspNCvqnCVOSwwttZLI" target="_blank" rel="noopener noreferrer">
+                    <a class="btn btn-ghost btn-md" href="https://github.com/louis141414/playyyy/releases/latest" target="_blank" rel="noopener noreferrer">
                         <svg class="ico" aria-hidden="true"><use href="images/icons.svg#download"></use></svg>
                         Download App
                     </a>
@@ -309,6 +318,53 @@
             </div>
         </div>
     </footer>
+
+    <script>
+        (function () {
+            var tracks = document.querySelectorAll('.marquee-track');
+            if (!tracks.length) return;
+
+            var BASE_SPEED = 75; // px per second
+            var EASE = 0.33; // time constant: eases to a stop in about 1 second
+
+            var state = Array.prototype.map.call(tracks, function (track) {
+                return { el: track, pos: 0, speed: BASE_SPEED, hovered: false };
+            });
+
+            tracks.forEach(function (track, i) {
+                track.addEventListener('mouseenter', function () {
+                    state[i].hovered = true;
+                });
+                track.addEventListener('mouseleave', function () {
+                    state[i].hovered = false;
+                });
+            });
+
+            var last = null;
+
+            function frame(now) {
+                var dt = last ? Math.min((now - last) / 1000, 0.05) : 0;
+                last = now;
+
+                state.forEach(function (s) {
+                    var target = s.hovered ? 0 : BASE_SPEED;
+                    s.speed += (target - s.speed) * (1 - Math.exp(-dt / EASE));
+
+                    var row = s.el.firstElementChild;
+                    var rowWidth = row ? row.getBoundingClientRect().width : 0;
+                    if (rowWidth > 0) {
+                        s.pos -= s.speed * dt;
+                        if (s.pos < 0) s.pos += rowWidth;
+                        s.el.style.transform = 'translateX(' + (-s.pos) + 'px)';
+                    }
+                });
+
+                requestAnimationFrame(frame);
+            }
+
+            requestAnimationFrame(frame);
+        })();
+    </script>
 </body>
 
 </html>

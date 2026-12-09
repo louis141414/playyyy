@@ -350,35 +350,7 @@ ul.stats li {
 .marquee-track {
     display: flex;
     width: max-content;
-    animation: marquee 42s linear infinite;
     will-change: transform;
-}
-
-.marquee-track-reverse {
-    animation-direction: reverse;
-    animation-duration: 50s;
-}
-
-.marquee-track:not(.marquee-track-reverse) .marquee-row {
-    transform: rotate(-1.5deg);
-}
-
-.marquee-track-reverse .marquee-row {
-    transform: rotate(1.5deg);
-}
-
-.marquee:hover .marquee-track {
-    animation-play-state: paused;
-}
-
-@keyframes marquee {
-    from {
-        transform: translateX(0);
-    }
-
-    to {
-        transform: translateX(-50%);
-    }
 }
 
 .marquee-row {
@@ -793,14 +765,6 @@ footer .legal a {
     * {
         transition: none !important;
     }
-
-    .marquee-track {
-        animation: none;
-    }
-
-    .marquee-track-reverse {
-        animation: none;
-    }
 }
 
 /* icons */
@@ -828,4 +792,15 @@ footer .legal a {
 ul.stats .ico,
 ul.chips .ico {
     color: hsl(var(--mint-soft));
+}
+
+.noscript-warning {
+    margin: 0;
+    padding: 12px 20px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    background: hsl(38 90% 50% / 0.15);
+    color: hsl(38 90% 60%);
+    border-bottom: 1px solid hsl(38 90% 50% / 0.3);
 }

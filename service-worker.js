@@ -22,8 +22,8 @@ const OFFLINE_GAME_PATHS = new Set(
   OFFLINE_GAME_FILES.map(path => new URL(path, self.registration.scope).pathname)
 );
 const PRELOAD_GAME_PATHS = new Set([
-  './games/minecraft 12.2/index.html',
-  './games/minecraft 26.2/index.html'
+  './games/minecraft-12.2/index.html',
+  './games/minecraft-26.2/index.html'
 ].map(path => new URL(path, self.registration.scope).pathname));
 const APP_SHELL_FILES = [
   './',
@@ -36,10 +36,10 @@ const APP_SHELL_FILES = [
   './assets/js/game.js',
   './assets/js/theme.js',
   './assets/js/utm.js',
-  './verify/Terms.pdf',
+  './assets/Terms.pdf',
   './games.json',
   './manifest.json',
-  './favicon.svg',
+  './assets/favicon.svg',
   './assets/images/app-icon-192.png',
   './assets/images/app-icon-512.png',
   './assets/images/social-image.png',

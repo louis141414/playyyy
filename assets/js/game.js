@@ -483,6 +483,55 @@ function updateGameFavoriteButton() {
 
 document.addEventListener('DOMContentLoaded', () => {
   renderGame();
+
+  const shareButton = document.getElementById('share-btn');
+
+  function buildShareUrl() {
+    const url = new URL(window.location.href);
+    url.searchParams.set('utm_source', 'share');
+    url.searchParams.set('utm_medium', 'game');
+    const gameName = new URLSearchParams(window.location.search).get('id') || '';
+    if (gameName) url.searchParams.set('utm_campaign', gameName);
+    return url.toString();
+  }
+
+  async function shareGame() {
+    const gameName = new URLSearchParams(window.location.search).get('id') || 'this game';
+    const shareUrl = buildShareUrl();
+    const shareData = {
+      title: `Play ${gameName} free | Playyyy`,
+      text: `Play ${gameName} free in your browser on Playyyy.`,
+      url: shareUrl,
+    };
+
+    if (navigator.share) {
+      try {
+        await navigator.share(shareData);
+        return;
+      } catch (error) {
+        if (error?.name === 'AbortError') return;
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      if (shareButton) {
+        shareButton.title = 'Link copied!';
+        shareButton.setAttribute('aria-label', 'Link copied!');
+        shareButton.classList.add('copied');
+        setTimeout(() => {
+          shareButton.title = 'Share this game';
+          shareButton.setAttribute('aria-label', 'Share this game');
+          shareButton.classList.remove('copied');
+        }, 2000);
+      }
+    } catch (error) {
+      console.warn('Could not share or copy the game link:', error);
+    }
+  }
+
+  if (shareButton) shareButton.addEventListener('click', shareGame);
+
   const iframe = document.getElementById('game-iframe');
   const fullscreenButton = document.getElementById('fullscreen-btn');
   if (iframe && fullscreenButton) {

@@ -20,7 +20,7 @@
     <meta name="twitter:title" content="Play free browser games instantly | Playyyy">
     <meta name="twitter:description" content="Discover and play free browser games instantly. No downloads or account required.">
     <meta name="twitter:image" content="https://louis141414.github.io/playyyy/assets/images/social-image.png">
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <link rel="icon" type="image/png" sizes="192x192" href="assets/images/app-icon-192.png">
     <link rel="apple-touch-icon" href="assets/images/app-icon-192.png">
     <link rel="manifest" href="manifest.json">
@@ -31,6 +31,9 @@
 </head>
 
 <body>
+    <noscript>
+        <p class="noscript-warning">Playyyy needs JavaScript to run games. Please enable JavaScript in your browser.</p>
+    </noscript>
     <div class="intro" id="intro">
         <div class="brand" id="brand">PLAYYYY</div>
         <div class="subtitle" id="subtitle">Free browser games</div>
@@ -44,7 +47,7 @@
 
     <header class="site-header">
         <a class="home-brand" href="./" aria-label="Playyyy home">
-            <img src="favicon.svg" alt="Playyyy logo">
+            <img src="assets/favicon.svg" alt="Playyyy logo">
             <span>Playyyy</span>
         </a>
         <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-controls="home-navigation" aria-expanded="false">
@@ -158,9 +161,10 @@
         <p class="footer-privacy">Favorites and theme preferences stay in your browser. Game-page visits may be measured with StatCounter.</p>
         <p class="footer-credits">Games belong to their respective creators. Playyyy is an independent game directory.</p>
         <nav class="footer-links" aria-label="Footer">
-            <span>Playyyy Web v0.43</span>
+            <span>Playyyy Web v0.44</span>
             <a href="https://github.com/louis141414/playyyy" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a href="verify/Terms.pdf">Terms and legal notice</a>
+            <a href="./lander/">Landing page</a>
+            <a href="assets/Terms.pdf">Terms and legal notice</a>
         </nav>
     </footer>
 
