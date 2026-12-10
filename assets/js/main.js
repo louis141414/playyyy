@@ -51,6 +51,25 @@ function loadStatcounter() {
   document.head.appendChild(script);
 }
 
+function loadGoogleAnalytics() {
+  if (window.__playyyy_ga_loaded || window.location.hostname !== 'louis141414.github.io') return;
+
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function gtag() {
+    window.dataLayer.push(arguments);
+  };
+
+  window.__playyyy_ga_loaded = true;
+  window.gtag('js', new Date());
+  window.gtag('config', 'G-XT659DCL50');
+
+  const script = document.createElement('script');
+  script.src = 'https://www.googletagmanager.com/gtag/js?id=G-XT659DCL50';
+  script.async = true;
+  script.onerror = () => console.error('Could not load Google Analytics tracking script.');
+  document.head.appendChild(script);
+}
+
 let allGames = [];
 const GAME_CACHE_NAME = 'playyyy-games-v1';
 

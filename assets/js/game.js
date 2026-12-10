@@ -424,6 +424,7 @@ async function renderGame() {
   document.getElementById('twitter-description')?.setAttribute('content', descriptionText);
   addRecentlyPlayed(game.name);
   loadStatcounter();
+  loadGoogleAnalytics();
 
   const iframe = document.getElementById('game-iframe');
   if (iframe) {
