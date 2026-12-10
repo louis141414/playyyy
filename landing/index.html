@@ -3,13 +3,67 @@
 
 <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Playyyy has moved</title>
-    <meta http-equiv="refresh" content="0; url=https://louis141414.github.io/playyyy/lander/" />
+    <meta http-equiv="refresh" content="3; url=https://louis141414.github.io/playyyy/lander/" />
     <link rel="canonical" href="https://louis141414.github.io/playyyy/lander/" />
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #121212;
+            color: #e0e0e0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        .container {
+            text-align: center;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            animation: fadeIn 0.8s ease-in-out;
+        }
+        h1 {
+            margin: 0 0 10px 0;
+            font-size: 2rem;
+            background: linear-gradient(90deg, #00c6ff, #0072ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: #b0b0b0;
+        }
+        a {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #0072ff;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: background 0.3s ease;
+        }
+        a:hover {
+            background: #00c6ff;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
 </head>
 
 <body>
-    <p>This page moved to the <a href="https://louis141414.github.io/playyyy/lander/">new Playyyy landing page</a>.</p>
+    <div class="container">
+        <h1>Playyyy</h1>
+        <p>We've moved! Redirecting you to the new landing page...</p>
+        <a href="https://louis141414.github.io/playyyy/lander/">Click here if you are not redirected</a>
+    </div>
 </body>
 
 </html>
