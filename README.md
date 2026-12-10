@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./favicon.svg" alt="Playyyy Logo" height="128">
+  <img src="./assets/favicon.svg" alt="Playyyy Logo" height="128">
   <p><strong>Find your game. Hit Playyyy.</strong><br>
   Play popular browser games instantly, no downloads, no accounts, no ads.</p>
 
