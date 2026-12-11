@@ -16,12 +16,12 @@
     <script>
         function loadLocalRuffle() {
             var script = document.createElement('script');
-            script.src = '../../storage/ruffle/ruffle.js';
+            script.src = '../ruffle/ruffle.js';
             document.body.appendChild(script);
         }
 
         var cdnScript = document.createElement('script');
-        cdnScript.src = 'https://unpkg.com/@ruffle-rs/ruffle';
+        cdnScript.src = '../ruffle/ruffle.js';
         cdnScript.onerror = loadLocalRuffle;
         document.body.appendChild(cdnScript);
     </script>

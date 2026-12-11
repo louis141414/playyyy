@@ -62,7 +62,7 @@
     { "name": "1v1.LOL", "url": "./games/1v1lol/index.html", "category": "Action", "tag": "Popular" },
     { "name": "Skibidi", "url": "./games/skibidi1v100/index.html", "category": "Action" },
     { "name": "Slope", "url": "./games/slope/index.html", "category": "Racing", "tag": "Popular" },
-    { "name": "Run 3", "url": "./games/run3/index.html", "category": "Platformer", "tag": "Popular" },
+    { "name": "Run 3", "url": "./games/run3/index.html", "category": "Platformer", "tag": "Broken" },
     { "name": "Run 2", "url": "./games/run2/index.html", "category": "Platformer" },
     { "name": "Run", "url": "./games/run/index.html", "category": "Platformer" },
     { "name": "Hole.io", "url": "./games/holeio/index.html", "category": ".io" },
