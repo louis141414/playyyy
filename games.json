@@ -1,4 +1,5 @@
 [
+    { "name": "Flip 3D", "url": "./games/flip3D/index.html", "category": "Platformer", "tag": "New" },
     { "name": "Speedway Racing", "url": "./games/speedway-racing/index.html", "category": "Racing", "tag": "New" },
     { "name": "GDA", "url": "./games/GDA/index.html", "category": "Adventure", "tag": "New" },
     { "name": "Sonic", "url": "./games/Sonic/index.html", "category": "Platformer", "tag": "New" },
