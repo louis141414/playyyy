@@ -130,6 +130,50 @@ nav.top {
     color: hsl(var(--fg));
 }
 
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* language picker */
+.lang-select select {
+    padding: 8px 12px;
+    border-radius: 999px;
+    border: 1px solid hsl(var(--border) / 0.7);
+    background: transparent;
+    color: hsl(var(--muted));
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: color .2s ease, border-color .2s ease;
+}
+
+.lang-select select:hover,
+.lang-select select:focus-visible {
+    color: hsl(var(--fg));
+    border-color: hsl(var(--border));
+}
+
+.lang-select select option {
+    background: hsl(var(--bg));
+    color: hsl(var(--fg));
+}
+
+/* "games are English only" note */
+.lang-note {
+    margin: 10px 0 0;
+    font-size: 14px;
+    color: hsl(var(--muted));
+    opacity: .8;
+}
+
 /* buttons */
 .btn {
     display: inline-flex;
