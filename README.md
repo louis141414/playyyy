@@ -80,7 +80,7 @@ On a supported browser, use the browser menu to install Playyyy or add it to you
 
 ## Privacy
 
-Theme preference and favorites are stored in your browser's local storage and are not sent to a server. Game-page visits may be measured with StatCounter. See the Privacy Notice in `verify/` for details.
+Theme preference and favorites are stored in your browser's local storage and are not sent to a server. Visits to this site may be measured with StatCounter. See the Privacy Notice in `assets/Terms.pdf` for details.
 
 ---
 

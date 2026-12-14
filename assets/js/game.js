@@ -385,6 +385,7 @@ async function renderGame() {
   const notFound = document.getElementById('game-not-found');
 
   const showNotFound = () => {
+    loadStatcounter();
     if (titleEl) titleEl.textContent = 'Game not found';
     document.title = 'Game not found | Playyyy';
     document.getElementById('page-description')?.setAttribute('content', 'This Playyyy game link is invalid or unavailable. Browse the collection to find another game.');
