@@ -1,4 +1,4 @@
-const CACHE_NAME = 'playyyy-shell-v25';
+const CACHE_NAME = 'playyyy-shell-v26';
 const GAME_CACHE_NAME = 'playyyy-games-v1';
 const APP_SHELL_URL = new URL('./index.html', self.registration.scope).href;
 const GAME_PAGE_URL = new URL('./game/index.html', self.registration.scope).href;

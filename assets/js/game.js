@@ -526,36 +526,50 @@ document.addEventListener('DOMContentLoaded', () => {
     const game = findRequestedGame();
     const gameName = game ? game.name : 'this game';
     const shareUrl = buildShareUrl();
-    const shareData = {
-      title: `Play ${gameName} free | Playyyy`,
-      text: `Play ${gameName} free in your browser on Playyyy.`,
-      url: shareUrl,
-    };
 
-    if (navigator.share) {
-      try {
-        await navigator.share(shareData);
-        return;
-      } catch (error) {
-        if (error?.name === 'AbortError') return;
-      }
-    }
-
+    let copied = false;
     try {
       await navigator.clipboard.writeText(shareUrl);
-      if (shareButton) {
-        shareButton.title = 'Link copied!';
-        shareButton.setAttribute('aria-label', 'Link copied!');
-        shareButton.classList.add('copied');
-        setTimeout(() => {
-          shareButton.title = 'Share this game';
-          shareButton.setAttribute('aria-label', 'Share this game');
-          shareButton.classList.remove('copied');
-        }, 2000);
+      copied = true;
+    } catch {
+      const helper = document.createElement('textarea');
+      helper.value = shareUrl;
+      helper.setAttribute('readonly', '');
+      helper.style.position = 'fixed';
+      helper.style.opacity = '0';
+      document.body.append(helper);
+      helper.select();
+      try {
+        copied = document.execCommand('copy');
+      } catch {
+        copied = false;
       }
-    } catch (error) {
-      console.warn('Could not share or copy the game link:', error);
+      helper.remove();
     }
+
+    if (copied) {
+      showShareToast('Link copied! Ready to paste.');
+      if (shareButton) {
+        shareButton.classList.add('copied');
+        setTimeout(() => shareButton.classList.remove('copied'), 2000);
+      }
+    } else {
+      showShareToast(`Could not copy the link automatically. Copy it from the address bar: ${shareUrl}`);
+    }
+  }
+
+  function showShareToast(message) {
+    let toast = document.querySelector('.share-toast');
+    if (!toast) {
+      toast = document.createElement('aside');
+      toast.className = 'share-toast';
+      toast.setAttribute('role', 'status');
+      document.body.append(toast);
+    }
+    toast.textContent = message;
+    toast.classList.add('is-visible');
+    clearTimeout(toast.shareToastTimer);
+    toast.shareToastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2500);
   }
 
   if (shareButton) shareButton.addEventListener('click', shareGame);
