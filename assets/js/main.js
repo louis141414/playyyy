@@ -1,5 +1,4 @@
 let allGames = [];
-const GAME_CACHE_NAME = 'playyyy-games-v1';
 
 function getAppBasePath() {
   return new URL('.', document.baseURI).pathname;

@@ -31,9 +31,19 @@ function readBrowseUrl() {
   if (selectedSort === 'newest') selectedSort = 'recent';
 }
 
+function getGameSlug(game) {
+  const match = String(game && game.url || '').match(/^\.?\/?games\/([^/]+)\//);
+  return match ? match[1] : null;
+}
+
 function getGameUrl(game) {
-  const params = new URLSearchParams({ id: game.name });
+  const slug = getGameSlug(game);
   const browseQuery = getBrowseParams().toString();
+  const fromParam = browseQuery ? `?from=?${browseQuery}` : '';
+  if (slug) {
+    return `${getAppBasePath()}game/${encodeURIComponent(slug)}/${fromParam}`;
+  }
+  const params = new URLSearchParams({ id: game.name });
   if (browseQuery) params.set('from', `?${browseQuery}`);
   return `${getAppBasePath()}game/?${params}`;
 }
@@ -573,7 +583,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
 
     document.addEventListener('click', event => {
-      const link = event.target instanceof Element ? event.target.closest('a[href*="/game/?"]') : null;
+      const link = event.target instanceof Element ? event.target.closest('a[href*="/game/"]') : null;
       if (!link) return;
       try {
         sessionStorage.setItem('playyyy-return-position', JSON.stringify({

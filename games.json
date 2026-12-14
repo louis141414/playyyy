@@ -2,7 +2,7 @@
     { "name": "Flip 3D", "url": "./games/flip3D/index.html", "category": "Platformer", "tag": "New" },
     { "name": "Speedway Racing", "url": "./games/speedway-racing/index.html", "category": "Racing", "tag": "New" },
     { "name": "GDA", "url": "./games/GDA/index.html", "category": "Adventure", "tag": "New" },
-    { "name": "Sonic", "url": "./games/Sonic/index.html", "category": "Platformer", "tag": "New" },
+    { "name": "Sonic", "url": "./games/sonic/index.html", "category": "Platformer", "tag": "New" },
     { "name": "Wacky Flip", "url": "./games/wacky-flip/index.html", "category": "Platformer", "tag": "New" },
     { "name": "Super Mario Bros", "url": "./games/super-mario-bros/index.html", "category": "Platformer", "tag": "New" },
     { "name": "Temple Run", "url": "./games/templerun/index.html", "category": "Platformer", "tag": "New" },

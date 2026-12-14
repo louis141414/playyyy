@@ -4,26 +4,14 @@ function getStatcounterTagValue(value, fallback = '') {
 }
 
 function getStatcounterTags() {
-  const pathname = window.location.pathname || '/';
-  const isGamePage = /\/game\/?(?:index\.html)?$/.test(pathname) || pathname.includes('/game/');
-  const isLanderPage = pathname.includes('/lander/');
+  const isLanderPage = window.location.pathname.includes('/lander/');
   const isNotFoundPage = Boolean(document.body && document.body.classList.contains('not-found-page'));
-  const page = isGamePage ? 'game' : isNotFoundPage ? '404' : isLanderPage ? 'lander' : 'home';
+  const page = isNotFoundPage ? '404' : isLanderPage ? 'lander' : 'home';
   const theme = document.documentElement.dataset.theme || 'system';
   const tags = {
     page: page,
     theme: getStatcounterTagValue(theme, 'system'),
   };
-
-  const gameTitle = document.getElementById('game-title')?.textContent?.trim();
-  if (gameTitle && gameTitle !== 'Loading...') {
-    tags.game = getStatcounterTagValue(gameTitle);
-  }
-
-  const gameId = new URLSearchParams(window.location.search).get('id');
-  if (isGamePage && gameId) {
-    tags.gameId = getStatcounterTagValue(gameId);
-  }
 
   const utmSource = new URLSearchParams(window.location.search).get('utm_source');
   if (utmSource) {
@@ -53,6 +41,4 @@ function loadStatcounter() {
   document.head.appendChild(script);
 }
 
-if (!/\/game\/?(?:index\.html)?$/.test(window.location.pathname || '/') && !String(window.location.pathname || '').includes('/game/')) {
-  loadStatcounter();
-}
+loadStatcounter();

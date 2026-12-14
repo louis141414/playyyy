@@ -19,6 +19,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Generate game pages
+        run: python3 build.py
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
 

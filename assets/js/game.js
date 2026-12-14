@@ -9,6 +9,31 @@ function getGamesHomeUrl(from) {
   return `${getAppBasePath()}${returnParams.size ? `?${returnParams}` : ''}#all-games`;
 }
 
+function getGameSlug(game) {
+  const match = String(game && game.url || '').match(/^\.?\/?games\/([^/]+)\//);
+  return match ? match[1] : null;
+}
+
+function getSlugFromPath() {
+  const segments = window.location.pathname.split('/').filter(Boolean);
+  const gameIndex = segments.lastIndexOf('game');
+  if (gameIndex === -1 || gameIndex >= segments.length - 1) return null;
+  const slug = segments[gameIndex + 1];
+  try {
+    return decodeURIComponent(slug);
+  } catch {
+    return slug;
+  }
+}
+
+function findRequestedGame() {
+  const requested = new URLSearchParams(window.location.search).get('id') || getSlugFromPath();
+  if (!requested) return null;
+  return allGames.find(game => game && game.name === requested)
+    || allGames.find(game => game && getGameSlug(game) === requested)
+    || null;
+}
+
 function setGameLoading(title, message, { indeterminate = true, retryVisible = false } = {}) {
   const loading = document.getElementById('game-loading');
   const progress = document.getElementById('game-download-progress');
@@ -376,7 +401,6 @@ function launchGameFrame(game, iframe) {
 
 async function renderGame() {
   const params = new URLSearchParams(window.location.search);
-  const decodedName = params.get('id');
   const homeLink = document.getElementById('game-home-link');
   if (homeLink) homeLink.href = getGamesHomeUrl(params.get('from'));
 
@@ -385,7 +409,6 @@ async function renderGame() {
   const notFound = document.getElementById('game-not-found');
 
   const showNotFound = () => {
-    loadStatcounter();
     if (titleEl) titleEl.textContent = 'Game not found';
     document.title = 'Game not found | Playyyy';
     document.getElementById('page-description')?.setAttribute('content', 'This Playyyy game link is invalid or unavailable. Browse the collection to find another game.');
@@ -399,15 +422,20 @@ async function renderGame() {
     await loadGames();
   }
 
-  if (!decodedName) {
+  const game = findRequestedGame();
+  if (!game) {
     showNotFound();
     return;
   }
 
-  const game = allGames.find(g => g && g.name === decodedName);
-  if (!game) {
-    showNotFound();
-    return;
+  const slug = getGameSlug(game);
+  if (slug) {
+    const prettyUrl = new URL(`game/${encodeURIComponent(slug)}/`, document.baseURI);
+    const from = params.get('from');
+    if (from) prettyUrl.search = `from=${from}`;
+    if (prettyUrl.pathname !== window.location.pathname) {
+      history.replaceState(null, '', prettyUrl.href);
+    }
   }
 
   if (gameContainer) gameContainer.hidden = false;
@@ -424,7 +452,6 @@ async function renderGame() {
   document.getElementById('twitter-title')?.setAttribute('content', pageTitle);
   document.getElementById('twitter-description')?.setAttribute('content', descriptionText);
   addRecentlyPlayed(game.name);
-  loadStatcounter();
 
   const iframe = document.getElementById('game-iframe');
   if (iframe) {
@@ -470,15 +497,14 @@ function updateGameFavoriteButton() {
   const gameBtn = document.getElementById('game-favorite-btn');
   if (!gameBtn) return;
 
-  const params = new URLSearchParams(window.location.search);
-  const gameName = params.get('id');
-  if (!gameName) return;
+  const game = findRequestedGame();
+  if (!game) return;
 
-  const decodedName = gameName;
-  renderFavoriteButton(gameBtn, isFavorite(decodedName), true);
-  gameBtn.className = `favorite-btn favorite-btn-large ${isFavorite(decodedName) ? 'active' : ''}`;
-  gameBtn.setAttribute('aria-label', `${isFavorite(decodedName) ? 'Remove' : 'Add'} ${decodedName} ${isFavorite(decodedName) ? 'from' : 'to'} favorites`);
-  gameBtn.setAttribute('aria-pressed', String(isFavorite(decodedName)));
+  const gameName = game.name;
+  renderFavoriteButton(gameBtn, isFavorite(gameName), true);
+  gameBtn.className = `favorite-btn favorite-btn-large ${isFavorite(gameName) ? 'active' : ''}`;
+  gameBtn.setAttribute('aria-label', `${isFavorite(gameName) ? 'Remove' : 'Add'} ${gameName} ${isFavorite(gameName) ? 'from' : 'to'} favorites`);
+  gameBtn.setAttribute('aria-pressed', String(isFavorite(gameName)));
 }
 
 
@@ -491,13 +517,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const url = new URL(window.location.href);
     url.searchParams.set('utm_source', 'share');
     url.searchParams.set('utm_medium', 'game');
-    const gameName = new URLSearchParams(window.location.search).get('id') || '';
-    if (gameName) url.searchParams.set('utm_campaign', gameName);
+    const game = findRequestedGame();
+    if (game) url.searchParams.set('utm_campaign', game.name);
     return url.toString();
   }
 
   async function shareGame() {
-    const gameName = new URLSearchParams(window.location.search).get('id') || 'this game';
+    const game = findRequestedGame();
+    const gameName = game ? game.name : 'this game';
     const shareUrl = buildShareUrl();
     const shareData = {
       title: `Play ${gameName} free | Playyyy`,

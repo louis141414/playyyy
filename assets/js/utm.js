@@ -8,7 +8,7 @@
     ];
     const storageKey = "playyyy.utm";
     const scriptUrl = new URL(document.currentScript.src, window.location.href);
-    const basePath = scriptUrl.pathname.slice(0, scriptUrl.pathname.lastIndexOf("/") + 1);
+    const basePath = new URL('../../', scriptUrl).pathname;
     const query = new URLSearchParams(window.location.search);
     const hasIncomingCampaign = parameterNames.some(name => query.has(name));
     let campaign = {};

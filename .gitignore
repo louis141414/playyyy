@@ -1,3 +1,7 @@
 # Operating-system metadata
 .DS_Store
 Thumbs.db
+
+# Generated at deploy time by build.py (never commit the output)
+game/*/
+sitemap-games.xml

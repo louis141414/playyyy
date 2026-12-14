@@ -1,0 +1,14 @@
+{
+  "allowedDomains": [
+    "louis141414.github.io",
+    "playyyy2.louis141414.workers.dev",
+    "playyyy.vercel.app",
+    "playyyy.wasmer.app",
+    "playyyy.netlify.app",
+    "playyyy-ozbx.onrender.com"
+  ],
+  "allowedLocalHosts": [
+    "localhost",
+    "127.0.0.1"
+  ]
+}

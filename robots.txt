@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://louis141414.github.io/playyyy/sitemap.xml
+Sitemap: https://louis141414.github.io/playyyy/sitemap-games.xml
