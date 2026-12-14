@@ -476,7 +476,7 @@ async function renderGame() {
             <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3z"></path>
           </svg>${isFavorite(game.name) ? 'Favorite' : 'Add to favorites'}
         </button>
-        <a class="report-link report-link-large" href="${reportIssueUrl(game.name)}" target="_blank" rel="noopener noreferrer">Report broken game</a>
+        <a class="report-link report-link-large" href="${reportIssueUrl(game.name, getGameSlug(game))}" target="_blank" rel="noopener noreferrer">Report broken game</a>
       </div>
     `;
 

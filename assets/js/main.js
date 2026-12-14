@@ -1,4 +1,5 @@
 let allGames = [];
+const GAME_CACHE_NAME = 'playyyy-games-v1';
 
 function getAppBasePath() {
   return new URL('.', document.baseURI).pathname;
@@ -103,10 +104,13 @@ function addRecentlyPlayed(name) {
   }
 }
 
-function reportIssueUrl(gameName) {
+function reportIssueUrl(gameName, slug) {
+  const pageUrl = slug
+    ? `${window.location.origin}${getAppBasePath()}game/${encodeURIComponent(slug)}/`
+    : `${window.location.origin}${getAppBasePath()}game/?id=${encodeURIComponent(gameName)}`;
   const params = new URLSearchParams({
     title: `Broken game: ${gameName}`,
-    body: `The game "${gameName}" appears to be broken.\n\nPage: ${window.location.origin}${getAppBasePath()}game/?id=${encodeURIComponent(gameName)}\n\nWhat happened?`,
+    body: `The game "${gameName}" appears to be broken.\n\nPage: ${pageUrl}\n\nWhat happened?`,
   });
   return `https://github.com/louis141414/playyyy/issues/new?${params}`;
 }

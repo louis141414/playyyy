@@ -267,7 +267,7 @@ function createGameCard(game) {
   };
 
   const reportLink = document.createElement('a');
-  reportLink.href = reportIssueUrl(game.name);
+  reportLink.href = reportIssueUrl(game.name, getGameSlug(game));
   reportLink.target = '_blank';
   reportLink.rel = 'noopener noreferrer';
   reportLink.className = 'report-link';
