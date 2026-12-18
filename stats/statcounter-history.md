@@ -5,6 +5,15 @@ Dit bestand wordt wekelijks bijgewerkt door een Grok-automatisering.
 
 ## Log (nieuwste bovenaan)
 
+### 2026-12-18
+- Periode: Last 14 Days
+- Page Views: 103
+- Sessions: 31
+- Visitors: 22
+- New Visitors: 7
+- Opvallende dagen: Geen gedetailleerde dagelijkse breakdown zichtbaar op de summary-pagina (alleen totalen en avg. daily).
+- Notities: Avg. Daily Page Views 6.9, Sessions 2.1, Visitors 1.5, New Visitors 0.5. Lichte stijging t.o.v. 11 dec (87 page views).
+
 ### 2026-12-11
 - Periode: Last 14 Days
 - Page Views: 87
